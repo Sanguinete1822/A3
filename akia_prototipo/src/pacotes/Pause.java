@@ -2,7 +2,7 @@ package pacotes;
 
 import java.awt.event.KeyEvent;
 import java.awt.event.KeyListener;
-
+import java.awt.*;
 public class Pause implements KeyListener {
     int tecla;
     public Pause(){
