@@ -3,6 +3,8 @@ package pacotes;
 import java.util.Scanner;
 import pacotes.Menu;
 import static pacotes.Cores.*;
+import static pacotes.BDD.*;
+import pacotes.BDD;
 
 public class Main {
     private static final Scanner sc = new Scanner(System.in);
