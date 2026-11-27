@@ -1,5 +1,6 @@
 package pacotes;
 
+import java.net.http.WebSocket;
 import java.util.Scanner;
 import pacotes.Menu;
 import static pacotes.Cores.*;
