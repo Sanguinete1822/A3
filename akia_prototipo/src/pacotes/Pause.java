@@ -1,28 +1,12 @@
 package pacotes;
 
-import java.awt.event.KeyEvent;
-import java.awt.event.KeyListener;
-import java.awt.*;
-public class Pause implements KeyListener {
-    int tecla;
-    public Pause(){
-
+public class Pause {
+    public int tecla;
+    public Pause(int tecla){
+        tecla = this.tecla;
+        exibirTecla();
     }
-    @Override
-    public void keyTyped(KeyEvent e) {
-
-    }
-
-    @Override
-    public void keyPressed(KeyEvent e) {
-        tecla = e.getKeyCode();
-    }
-
-    @Override
-    public void keyReleased(KeyEvent e) {
-
-    }
-    public void exibir(){
-        System.out.println(tecla);
+    public void exibirTecla(){
+        System.out.println("pressionou:" + tecla);
     }
 }

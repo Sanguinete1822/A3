@@ -75,6 +75,16 @@ public class Menu{
                 }
             }
         }
+        if (menu.equals("Menu")){
+            System.out.println("""
+                    ====================================================
+                    
+                    1.Continuar
+                    2.Menu Principal
+                    
+                    ====================================================
+                    """);
+        }
         // outros menus
     }
 }
