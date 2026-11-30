@@ -75,6 +75,18 @@ public class Menu{
                 }
             }
         }
+        if (menu.equals("Menu")){
+            System.out.println("""
+                    ====================================================
+                    
+                    1.Continuar
+                    2.Menu Principal
+                    
+                    ====================================================
+                    """);
+        }
+        // outros menus
+    }
         if (menu.equals("Dicionario")){
             Dicionario dicio = new Dicionario();
             System.out.println("""
@@ -86,5 +98,4 @@ public class Menu{
                     """);
 }
 // outros menus
-}
 }
