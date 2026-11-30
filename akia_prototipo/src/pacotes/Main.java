@@ -4,6 +4,8 @@ import java.util.Scanner;
 import pacotes.Menu;
 import static pacotes.Cores.*;
 import static pacotes.BDD.*;
+import static pacotes.anim.animar;
+
 import pacotes.BDD;
 
 public class Main {
@@ -41,7 +43,7 @@ public class Main {
         System.out.println();
 
 
-        System.out.println( negrito + "[SISTEMA]\n" +
+        animar( negrito + "[SISTEMA]\n" +
                 azul + "\nIDENTIFICAÇÃO: JIN\n" + reset +
                 magenta + "\nVocê é Jin, um contrabandista que sobrevive em uma sociedade devastada por uma catástrofe provocada pelo avanço da Inteligência Artificial.\n" + //
                 "\n" + //
