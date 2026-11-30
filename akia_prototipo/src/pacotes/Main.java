@@ -1,6 +1,6 @@
 package pacotes;
 
-import java.net.http.WebSocket;
+import java.io.IOException;
 import java.util.Scanner;
 import pacotes.Menu;
 import static pacotes.Cores.*;
@@ -93,6 +93,7 @@ public class Main {
                 "\n" + //
                 "É hora de recorrer ao dispositivo que você encontrou anteriormente.");
         sc.nextLine();
+
 
     }
 }
