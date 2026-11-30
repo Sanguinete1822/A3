@@ -75,6 +75,16 @@ public class Menu{
                 }
             }
         }
-        // outros menus
-    }
+        if (menu.equals("Dicionario")){
+            Dicionario dicio = new Dicionario();
+            System.out.println("""
+                    ==============================================
+                    COMANDOS""");
+            Dicionario.exibirComandos();
+            System.out.println("""
+                    ==============================================
+                    """);
+}
+// outros menus
+}
 }
