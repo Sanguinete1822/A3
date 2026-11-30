@@ -2,8 +2,12 @@ package pacotes;
 
 import java.io.IOException;
 import java.util.Scanner;
+
+import org.jline.terminal.TerminalBuilder;
+import org.jline.utils.NonBlockingReader;
 import pacotes.Menu;
 import static pacotes.Cores.*;
+import pacotes.Pause;
 
 public class Main {
     private static final Scanner sc = new Scanner(System.in);
@@ -11,7 +15,7 @@ public class Main {
     public Main(int jogo){
         this.jogo = jogo;
     }
-    public static void iniciarjogo() throws InterruptedException {
+    public static void iniciarjogo() throws InterruptedException, IOException {
         System.out.print("""
                 ==============================================================""");
         System.out.println("""
@@ -93,6 +97,7 @@ public class Main {
                 "\n" + //
                 "É hora de recorrer ao dispositivo que você encontrou anteriormente.");
         sc.nextLine();
+        Pause pausa = new Pause();
 
 
     }
