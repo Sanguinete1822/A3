@@ -85,8 +85,7 @@ public class Menu{
                     ====================================================
                     """);
         }
-        // outros menus
-    }
+
         if (menu.equals("Dicionario")){
             Dicionario dicio = new Dicionario();
             System.out.println("""
@@ -96,6 +95,7 @@ public class Menu{
             System.out.println("""
                     ==============================================
                     """);
-}
-// outros menus
+        }
+    }
+
 }
