@@ -92,6 +92,5 @@ public class Main {
                 "\n" + //
                 "É hora de recorrer ao dispositivo que você encontrou anteriormente.");
         sc.nextLine();
-
     }
 }
