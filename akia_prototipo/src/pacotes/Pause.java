@@ -1,39 +1,70 @@
+
 package pacotes;
 
-
-import org.jline.terminal.Attributes;
-import org.jline.terminal.Terminal;
-import org.jline.terminal.TerminalBuilder;
-import org.jline.utils.NonBlockingReader;
-import pacotes.Menu;
+import org.jline.terminal.*;
 import java.io.IOException;
 
 public class Pause {
 
-    public Terminal terminal;
-    public NonBlockingReader leitor;
+    static Terminal terminal;
+    static Attributes original;
+    static volatile boolean executando;
+    static Thread thread;
 
-    public Pause() throws IOException {
-        terminal = TerminalBuilder.terminal();
+    public static void escutando() throws IOException {
 
-        System.out.println("Nome: " + terminal.getName());
-        System.out.println("Tipo: " + terminal.getType());
+        if (terminal == null)
+            terminal = TerminalBuilder.terminal();
 
-        leitor = terminal.reader();
-        escuta();
-    }
+        original = terminal.enterRawMode();
+        executando = true;
 
-    void escuta() throws IOException {
-        Attributes original = terminal.enterRawMode();
-            lendo();
-    }
+        thread = new Thread(() -> {
+            boolean esc = false;
 
-    void lendo() throws IOException {
-        while (true) {
-            int tecla = leitor.read();
-            if (tecla == 27){
-                new Menu("Menu").exibirMenu();
+            try {
+                while (executando) {
+                    int tecla = terminal.reader().read(100);
+
+                    if (tecla == 27) {
+                        esc = true;
+                        executando = false;
+                        break;
+                    }
+                }
+            } catch (IOException e) {
+                e.printStackTrace();
+            } finally {
+                terminal.setAttributes(original);
+                original = null;
             }
+
+            if (esc) {
+                try {
+                    new Menu().mostrarMenu();
+                } catch (IOException e) {
+                    throw new RuntimeException(e);
+                } catch (InterruptedException e) {
+                    throw new RuntimeException(e);
+                }
+            }
+        });
+
+        thread.start();
+    }
+
+    public static void fechar() throws InterruptedException {
+
+        executando = false;
+
+        if (thread != null) {
+            thread.join();
+            thread = null;
+        }
+
+        if (original != null) {
+            terminal.setAttributes(original);
+            original = null;
         }
     }
 }

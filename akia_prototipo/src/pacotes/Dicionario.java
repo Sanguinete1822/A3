@@ -18,15 +18,41 @@ public class Dicionario {
         return null;
     }
     public static void exibirComandos(){
-        int i = 1;
-        for (Comando comandos :Dicionario.dic_comandos){
-            if (comandos.getN_exigido() <= BDD.nivel){
-                System.out.println(i + ")" + comandos.getNome());
-            }else{
-                System.out.println(i + ")" +"INDISPONÍVEL");
-            }
-            i++;
-        }
+        System.out.println("""
+                
+                
+                                                                            _________
+                                                                           /   FASE  \\                        \s
+                                                                          | BLOQUEADA |
+                                                                           \\_________/
+                                                                                |
+                                                                               / \\
+                                                                     _________     _________
+                                                                    /   FASE  \\   /   FASE  \\
+                                                                   | BLOQUEADA | | BLOQUEADA |
+                                                                    \\_________/   \\_________/
+                                                                 /         \\         /      \\
+                                                            _________       _________        _________
+                                                           /   FASE  \\     /   FASE  \\      /   FASE  \\                   \s
+                                                          | BLOQUEADA |   | BLOQUEADA |    | BLOQUEADA |
+                                                           \\_________/     \\_________/      \\_________/
+                                                                       \\ /      |       \\ /
+                                                                  ________      |     ________\s
+                                                                 /   FASE  \\    |    /   FASE  \\
+                                                                | BLOQUEADA |   |   | BLOQUEADA |
+                                                                 \\_________/    |    \\_________/
+                                                                          \\     |     /
+                                                                            ________
+                                                                           /   FASE  \\
+                                                                          | BLOQUEADA |
+                                                                           \\_________/
+                
+                
+                
+                
+                """);
 
     }
+
+
 }

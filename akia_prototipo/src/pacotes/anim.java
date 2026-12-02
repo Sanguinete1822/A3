@@ -8,7 +8,7 @@ public class anim {
         char[] caracteres = texto.toCharArray();
         for (char carac:caracteres){
             System.out.print(carac);
-            Thread.sleep(50);
+            Thread.sleep(5);
         }
     }
 }

@@ -2,15 +2,13 @@ package pacotes;
 import static pacotes.Cores.*;
 import static pacotes.BDD.*;
 
+import java.io.IOException;
 import java.util.InputMismatchException;
 
 public class Menu{
-    String menu;
-    public Menu(String menu){
-        this.menu = menu;
+    public Menu(){
     }
-    public void exibirMenu(){
-        if (menu.equals("Inicial")){
+    public void exibirMenu() throws IOException, InterruptedException {
             boolean menu_w = true;
             int menu;
             while (menu_w) {
@@ -61,41 +59,63 @@ public class Menu{
                                 System.out.println("Voltando ao menu...");
                                 System.out.println();
                                 menu_ = false;
+                                ClearConsole.limpar();
                                 break;
                             } else {
                                 System.out.println("Opção inválida, digite novamente.");
                             }
                         }
                         break;
-
                     default:
                         System.out.println("\nOpção inválida, tente novamente.");
                         System.out.println();
 
                 }
             }
-        }
-        if (menu.equals("Menu")){
-            System.out.println("""
-                    ====================================================
-                    
-                    1.Continuar
-                    2.Menu Principal
-                    
-                    ====================================================
-                    """);
-        }
+    }
+    public void mostrarMenu() throws InputMismatchException, IOException, InterruptedException {
+        boolean menu_y = true;
+        int menu = 0;
+        int capitulos = 0;
 
-        if (menu.equals("Dicionario")){
-            Dicionario dicio = new Dicionario();
-            System.out.println("""
-                    ==============================================
-                    COMANDOS""");
-            Dicionario.exibirComandos();
-            System.out.println("""
-                    ==============================================
-                    """);
+        while (menu_y) {
+
+            try {
+                System.out.println("===% PAUSA %===");
+                System.out.println("""
+                        
+                        [1] Continuar Jogo
+                        [2] Consultar Nexus
+                        [3] Voltar ao Menu Principal""");
+
+                System.out.print("\nEscolha: ");
+                menu = sc.nextInt();
+                sc.nextLine();
+
+            } catch (InputMismatchException e) {
+                System.out.println("\nOpção inválida, digite novamente.\n");
+                sc.nextLine();
+            }
+            switch (menu) {
+                case 1:
+                    System.out.println("Voltando ao jogo...");
+                    menu_y = false;
+                    break;
+
+                case 2:
+                    while (true) {
+                        System.out.println(negrito + "\n$====$ || $====$\n" + reset);
+                        Dicionario.exibirComandos();
+                        System.out.print("\nEscolha: ");
+                        capitulos = sc.nextInt();
+                        sc.nextLine();
+                    }
+                case 3:
+                    ClearConsole.limpar();
+                    new Menu().exibirMenu();
+                default:
+                    break;
+            }
         }
     }
-
 }
