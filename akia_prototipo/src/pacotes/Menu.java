@@ -1,6 +1,7 @@
 package pacotes;
 import static pacotes.Cores.*;
 import static pacotes.BDD.*;
+import static pacotes.ClearConsole.*;
 
 import java.io.IOException;
 import java.util.InputMismatchException;
@@ -25,7 +26,7 @@ public class Menu{
                     sc.nextLine();
 
                 } catch (InputMismatchException e) {
-                    System.out.println("\nOpção inválida, digite novamente.\n");
+                    System.out.println("\nApenas números! digite novamente.\n");
                     sc.nextLine();
                     menu = 0;
                     continue;
@@ -44,12 +45,18 @@ public class Menu{
                         boolean menu_ = true;
                         while (menu_) {
                             int opcao;
-                            System.out.println(negrito + "\n$====$ || $====$\n" + reset);
-                            System.out.println("Deseja realemente sair?");
-                            System.out.println("[1] Não\n[2] Sim\n");
-                            System.out.print("Escolha: ");
-                            opcao = sc.nextInt();
-                            System.out.println();
+                            try {
+                                System.out.println(negrito + "\n$====$ || $====$\n" + reset);
+                                System.out.println("Deseja realemente sair?");
+                                System.out.println("[1] Não\n[2] Sim\n");
+                                System.out.print("Escolha: ");
+                                opcao = sc.nextInt();
+                                System.out.println();
+                            } catch (InputMismatchException e) {
+                                System.out.println("\nApenas números! digite novamente.\n");
+                                opcao = 0;
+                                continue;
+                            }
 
                             if (opcao == 2) {
                                 System.out.println("Até mais!");

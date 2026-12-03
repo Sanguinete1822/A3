@@ -5,8 +5,9 @@ import pacotes.Menu;
 import static pacotes.Cores.*;
 import static pacotes.Pause.escutando;
 import static pacotes.Pause.fechar;
-
+import static pacotes.ClearConsole.*;
 import pacotes.anim;
+import static pacotes.anim.*;
 
 public class Main {
     int jogo;
@@ -22,22 +23,33 @@ public class Main {
         new Pause();
         Scanner sc = new Scanner(System.in);
         Menu men = new Menu();
+        carreg();
+        System.out.println();
         System.out.print("""
-      ==============================================================
-       ________ _________ ________ __________ ____ ________________
-      |        |         |        |          |    |                |
-      |  o  o  | *  *  * |  |‾‾|  | :  :  :  | [] |   []  []  []   |
-      |  o  o  | *  *  * |  |  |  | :  :  :  | [] |   []  []  []   |
-      |  o  o  | *  *  * |  |  |  | :  :  :  | [] |   []  []  []   |
-      |  o  o  | *  *  * |  |__|  | :  :  :  | [] |   []  []  []   |
-      |________|_________|__|__|__|__________|____|________________|
-      |__|__|__|__|__|_ _|__|__|__|__|____|__|____|____|______|____|""");
+                                                                           
+                                                                           /\\
+                                                                          /  \\
+                                                                     __I_/    \\
+                                                                   _|
+                                                                 _/
+                                                                |
+                                       _____                    |
+                                      /\\    \\                   |
+                                     /**\\____\\                  |
+                                   __|__|____|_                 |
+                    ._____.___    |       |    |______          |
+                    |     |   |   | [  ]  |    |      \\_________|
+            .___. I_|_____|___|__ |       |    |      |    |    |
+        __  /   \\ |         |    ||       |    |      |    |    |
+       |  |/     \\|         |    ||       |    |      |    |    |
+_______|__|_______|_________|____||_______|____|______|____|____|
+""");
+        System.out.println("===========================================");
         System.out.println();
 
-        System.out.println("==============================================================\n");
-        System.out.println(negrito + "                           AK'IA       ");
-        System.out.println("                                                 ");
-        System.out.print("==============================================================\n");
+        Ak();
+
+        System.out.println("===========================================");
         System.out.println();
 
         men.exibirMenu();
@@ -195,6 +207,9 @@ public class Main {
                         "Proxima pergunta!");
                 pergunta_Dois = false;
             }
+
+            System.out.print("\n[Aperte" + negrito + " ENTER " + reset + "para continuar]");
+            sc.nextLine();
 
             System.out.println();
             ClearConsole.limpar();
